@@ -1,6 +1,6 @@
 # NativeAI OS for Claude Code and Codex
 
-The `nativeai-os` plugin connects Claude Code or Codex to NativeAI OS (`https://os.nativeai.agency/api/mcp/mcp`), signed in as you with your NativeAI OS account, and adds seven shortcuts: `my-day`, `company`, `replies`, `team-docs`, `sales`, `team-work` and `team-expenses`.
+The `nativeai-os` plugin connects Claude Code or Codex to NativeAI OS (`https://os.nativeai.agency/api/mcp/mcp`), signed in as you with your NativeAI OS account, and adds eight shortcuts: `my-day`, `company`, `company-research`, `replies`, `team-docs`, `sales`, `team-work` and `team-expenses`.
 
 ## Claude Code
 
@@ -11,7 +11,7 @@ claude plugin marketplace add amadejdemsar-create/nativeai-os-plugin
 claude plugin install nativeai-os@nativeai
 ```
 
-Then run `/mcp` in Claude Code, pick `plugin:nativeai-os:nativeai-os` and sign in. Only people with a NativeAI OS account can sign in; the plugin holds no credentials. The shortcuts are `/nativeai-os:my-day`, `/nativeai-os:company`, `/nativeai-os:replies`, `/nativeai-os:team-docs`, `/nativeai-os:sales`, `/nativeai-os:team-work` and `/nativeai-os:team-expenses`.
+Then run `/mcp` in Claude Code, pick `plugin:nativeai-os:nativeai-os` and sign in. Only people with a NativeAI OS account can sign in; the plugin holds no credentials. The shortcuts are `/nativeai-os:my-day`, `/nativeai-os:company`, `/nativeai-os:company-research`, `/nativeai-os:replies`, `/nativeai-os:team-docs`, `/nativeai-os:sales`, `/nativeai-os:team-work` and `/nativeai-os:team-expenses`.
 
 If NativeAI OS is already connected in Claude Code (`claude mcp add`) or on claude.ai with the same Claude account, Claude Code keeps that connection and skips the plugin's copy of the same server; the plugin then only adds the shortcuts.
 
@@ -23,7 +23,7 @@ codex plugin add nativeai-os@nativeai
 codex mcp login nativeai-os
 ```
 
-The same skills and the same NativeAI OS server load in the Codex CLI, the IDE extension and the ChatGPT desktop app. The plugin list shows only the seven skills; the NativeAI OS tools come from the server once you are signed in: the daily ones are listed, the rest are reached with `find_tools` and `call_tool` (see below).
+The same skills and the same NativeAI OS server load in the Codex CLI, the IDE extension and the ChatGPT desktop app. The plugin list shows only the eight skills; the NativeAI OS tools come from the server once you are signed in: the daily ones are listed, the rest are reached with `find_tools` and `call_tool` (see below).
 
 ## Agents without plugins
 
@@ -57,4 +57,4 @@ Differences between surfaces:
 - claude.ai and the Claude desktop app use a connector you add yourself (Settings, Connectors, the URL above); plugin skills installed in Claude Code do not travel there, and a local plugin install does not reach cloud sessions.
 - The skill text is the same in the Dropshipping OS plugin. Its single source is `skills/team/` in the dropshipping-os repository; `scripts/sync-team-skills.sh <dropshipping-os checkout> --check` fails when this copy drifts.
 
-Versions: 1.3.1 matches the NativeAI OS gateway contract v2.1: `find_tools` takes `query` and `names` only (up to 20 names, a query answers the best 5), the runners take `tool` and `arguments` (the older key `name` is gone), and gateway errors are JSON. 1.3.0 updates the text for the four gateway tools (`call_careful_tool` is new) and changes nothing else. 1.2.0 sends `x-mcp-tools: all` and gives Codex its own MCP file. 1.1.0 adds `team-work` and `team-expenses` and needs a NativeAI OS server with the shared team tools (protocol 1).
+Versions: 1.4.0 adds `company-research`: every company research runs the full checklist in Docs (`SOPs/company-research.md`) and fills the CRM. 1.3.1 matches the NativeAI OS gateway contract v2.1: `find_tools` takes `query` and `names` only (up to 20 names, a query answers the best 5), the runners take `tool` and `arguments` (the older key `name` is gone), and gateway errors are JSON. 1.3.0 updates the text for the four gateway tools (`call_careful_tool` is new) and changes nothing else. 1.2.0 sends `x-mcp-tools: all` and gives Codex its own MCP file. 1.1.0 adds `team-work` and `team-expenses` and needs a NativeAI OS server with the shared team tools (protocol 1).
